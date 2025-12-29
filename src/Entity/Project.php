@@ -25,9 +25,6 @@ class Project
         
 
     ){
-        if(empty($name)){
-            throw new \InvalidArgumentException("Project name cannot be empty");
-        }
     }
     public function name(): string
     {
@@ -37,6 +34,19 @@ class Project
     public function owner(): User
     {
         return $this->owner;
+    }
+
+    public static function create(string $name, User $owner): self
+    {
+        return new self($name, $owner);
+    }
+
+    public function updateProject(string $name): void
+    {
+        if (trim($name) === '') {
+        throw new \InvalidArgumentException('Project name cannot be empty');
+    }
+        $this->rename($name);
     }
 
     public function rename(string $name): void

@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Create Project{% endblock %}
+
+{% block body %}
+<h1>Create a new Project</h1>
+{{ form_start(form) }}
+    {{ form_row(form.name) }}
+    <button class="btn">Create Project</button>
+{{ form_end(form) }}
+{% endblock %}

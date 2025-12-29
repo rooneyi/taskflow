@@ -39,13 +39,13 @@ class RegistrationFormType extends AbstractType
         $resolver->setDefaults([
             'data_class' => User::class,
         
-        'empty_data' => function (FormInterface $form) {
-            return new User(
-                $form->get('email')->getData() ?? '',
-                '', // Password vide temporaire
-                []
-            );
-        },
+            'empty_data' => function (FormInterface $form) {
+                return new User(
+                    $form->get('email')->getData() ?? '',
+                    '', // Password vide temporaire
+                    []
+                );
+            },
         ]);
     }
 }
