@@ -1,43 +1,39 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello ProjectController!{% endblock %}
+{% block title %}Projects{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
+<div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-semibold text-slate-900">Projects</h1>
+    <a href="{{ path('app_project_create') }}" class="inline-flex items-center rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-500">Create project</a>
+</div>
 
-<div class="example-wrapper">
-    <h1>Project index</h1>
-
-    <table class="table">
+<div class="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200">
+    <table class="min-w-full divide-y divide-slate-200">
         <thead>
-            <tr>
-                <th>Id</th>
-                <th>Name</th>
-                <th>Description</th>
-                <th>actions</th>
+            <tr class="bg-slate-50">
+                <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Id</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Name</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Tasks</th>
+                <th class="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-slate-500">Actions</th>
             </tr>
         </thead>
-        <tbody>
+        <tbody class="divide-y divide-slate-100 bg-white">
         {% for project in projects %}
-            <tr>
-                <td>{{ project.id }}</td>
-                <td>{{ project.name }}</td>
-                <td>
-                    {# <a href="{{ path('app_project_show', {'id': project.id}) }}">show</a>
-                    <a href="{{ path('app_project_edit', {'id': project.id}) }}">edit</a>
-                </td> #}
+            <tr class="hover:bg-slate-50">
+                <td class="px-4 py-3 text-sm text-slate-700">{{ project.id }}</td>
+                <td class="px-4 py-3 text-sm font-medium text-slate-900">{{ project.name }}</td>
+                <td class="px-4 py-3 text-sm text-slate-700">{{ project.tasks|length }}</td>
+                <td class="px-4 py-3 text-right text-sm">
+                    <a href="{{ path('app_project_tasks', { id: project.id }) }}" class="inline-flex items-center rounded-md border border-slate-300 px-3 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50">Manage tasks</a>
+                </td>
             </tr>
         {% else %}
             <tr>
-                <td colspan="4">no records found</td>
+                <td colspan="4" class="px-4 py-4 text-center text-sm text-slate-500">No projects yet.</td>
             </tr>
         {% endfor %}
         </tbody>
     </table>
-
-    <a href="{{ path('app_project_create') }}">Create new</a>
 </div>
 {% endblock %}

@@ -1,13 +1,12 @@
 <?php
 
-namespace App\Application\Task\ChangeTaskStatus;
+namespace App\Application\Task\ChangeStatus;
 
 use App\Entity\Task;
-use App\Enum\TaskStatus;
 use App\Repository\TaskRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
-final class ChangeTaskStatusHandler
+final class ChangeStatusHandler
 {
     public function __construct(
         private TaskRepository $taskRepository,
@@ -15,7 +14,7 @@ final class ChangeTaskStatusHandler
     ) {
     }
 
-    public function __invoke(ChangeTaskStatusCommand $command): void
+    public function __invoke(ChangeStatusCommand $command): void
     {
         $task = $this->taskRepository->find($command->taskId);
 
@@ -23,11 +22,7 @@ final class ChangeTaskStatusHandler
             throw new \DomainException('Task not found.');
         }
 
-        match ($command->status) {
-            TaskStatus::TODO => null,
-            TaskStatus::IN_PROGRESS => $task->start(),
-            TaskStatus::COMPLETED => $task->complete(),
-        };
+        $task->changeStatus($command->status);
 
         $this->em->flush();
     }

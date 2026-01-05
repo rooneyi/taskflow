@@ -6,7 +6,7 @@ use App\Entity\ValuesObject\TaskDescription;
 use App\Repository\ProjectRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
-final class AddTaskToProjectHandler
+final class AddTaskProjectHandler
 {
     public function __construct(
         private ProjectRepository $projectRepository,

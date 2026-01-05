@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Application\Task\ChangeTaskStatus;
+namespace App\Application\Task\ChangeStatus;
 
 use App\Enum\TaskStatus;
 
-final class ChangeTaskStatusCommand
+final class ChangeStatusCommand
 {
     public function __construct(
         public readonly int $taskId,

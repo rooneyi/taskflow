@@ -1,0 +1,98 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tasks · {{ project.name }}{% endblock %}
+
+{% block body %}
+<div class="mb-6 flex items-center justify-between">
+    <div>
+        <h1 class="text-2xl font-semibold text-slate-900">Tasks</h1>
+        <p class="text-sm text-slate-500">Project: <span class="font-medium">{{ project.name }}</span></p>
+    </div>
+    <a href="{{ path('app_project') }}" class="text-sm text-slate-500 hover:text-slate-700">← Back to projects</a>
+</div>
+
+{% for label, messages in app.flashes %}
+    {% for message in messages %}
+        <div class="mb-3 rounded-md border px-4 py-2 text-sm {{ label == 'success' ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-rose-200 bg-rose-50 text-rose-800' }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endfor %}
+
+<div class="grid gap-6 lg:grid-cols-[minmax(0,2fr),minmax(0,3fr)]">
+    <div class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+        <h2 class="mb-4 text-sm font-semibold text-slate-700">Create a new task</h2>
+        {{ form_start(form, { attr: { class: 'space-y-4' } }) }}
+            <div>
+                {{ form_label(form.title, null, { label_attr: { class: 'block text-sm font-medium text-slate-700 mb-1' } }) }}
+                {{ form_widget(form.title, { attr: { class: 'block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm' } }) }}
+                {{ form_errors(form.title) }}
+            </div>
+            <div>
+                {{ form_label(form.description, null, { label_attr: { class: 'block text-sm font-medium text-slate-700 mb-1' } }) }}
+                {{ form_widget(form.description, { attr: { class: 'block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm', rows: 3 } }) }}
+                {{ form_errors(form.description) }}
+            </div>
+            <button class="inline-flex items-center rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-500" type="submit">Create task</button>
+        {{ form_end(form) }}
+    </div>
+
+    <div class="rounded-xl bg-white shadow-sm ring-1 ring-slate-200">
+        <div class="flex items-center justify-between border-b border-slate-200 px-5 py-3">
+            <h2 class="text-sm font-semibold text-slate-700">Existing tasks</h2>
+            <span class="text-xs text-slate-500">{{ tasks|length }} task(s)</span>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200 text-sm">
+                <thead class="bg-slate-50">
+                <tr>
+                    <th class="px-4 py-2 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">ID</th>
+                    <th class="px-4 py-2 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Title</th>
+                    <th class="px-4 py-2 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Description</th>
+                    <th class="px-4 py-2 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Status</th>
+                    <th class="px-4 py-2 text-right text-xs font-semibold uppercase tracking-wide text-slate-500">Actions</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 bg-white">
+                {% for task in tasks %}
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-4 py-2 text-slate-700">{{ task.id }}</td>
+                        <td class="px-4 py-2 font-medium text-slate-900">{{ task.title }}</td>
+                        <td class="px-4 py-2 text-slate-600">{{ task.description ? task.description.value : '' }}</td>
+                        <td class="px-4 py-2">
+                            <span class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium
+                                {% if task.status.value == 'todo' %}bg-slate-100 text-slate-700
+                                {% elseif task.status.value == 'in_progress' %}bg-amber-100 text-amber-800
+                                {% else %}bg-emerald-100 text-emerald-800{% endif %}">
+                                {{ task.status.value|replace({'_': ' '})|title }}
+                            </span>
+                        </td>
+                        <td class="px-4 py-2 text-right">
+                            {% if task.status.value != 'completed' %}
+                                <div class="inline-flex gap-1">
+                                    <form method="post" action="{{ path('app_task_change_status', {id: task.id, status: 'todo'}) }}">
+                                        <button class="rounded-md border border-slate-300 px-2 py-1 text-xs text-slate-700 hover:bg-slate-50" type="submit">TODO</button>
+                                    </form>
+                                    <form method="post" action="{{ path('app_task_change_status', {id: task.id, status: 'in_progress'}) }}">
+                                        <button class="rounded-md border border-amber-300 px-2 py-1 text-xs text-amber-800 hover:bg-amber-50" type="submit">In progress</button>
+                                    </form>
+                                    <form method="post" action="{{ path('app_task_change_status', {id: task.id, status: 'completed'}) }}">
+                                        <button class="rounded-md border border-emerald-300 px-2 py-1 text-xs text-emerald-800 hover:bg-emerald-50" type="submit">Completed</button>
+                                    </form>
+                                </div>
+                            {% else %}
+                                <span class="text-xs text-slate-400">Completed</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="px-4 py-4 text-center text-sm text-slate-500">No tasks yet.</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

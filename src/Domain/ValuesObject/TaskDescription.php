@@ -4,8 +4,12 @@ declare(strict_types=1);
 
 namespace App\Entity\ValuesObject;
 
+use Doctrine\ORM\Mapping as ORM;
+
+#[ORM\Embeddable]
 final class TaskDescription
 {
+    #[ORM\Column(type: 'text')]
     private string $description;
 
     public function __construct(string $description)

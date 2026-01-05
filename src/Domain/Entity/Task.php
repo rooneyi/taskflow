@@ -55,10 +55,15 @@ class Task
 
     public function changeStatus(TaskStatus $status): void
     {
-    if ($this->status === TaskStatus::COMPLETED) {
-        throw new \DomainException('Completed task cannot be changed.');
+        if ($this->status === TaskStatus::COMPLETED) {
+            throw new \DomainException('Completed task cannot be changed.');
+        }
+
+        $this->status = $status;
     }
 
-    $this->status = $status;
+    public function project(): Project
+    {
+        return $this->project;
     }
 }
