@@ -9,12 +9,35 @@
 </style>
 
 <div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
+    <h1>Project index</h1>
 
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>/home/rooney/Desktop/PROJECT_PERSO/taskflow/src/Controller/ProjectController.php</code></li>
-        <li>Your template at <code>/home/rooney/Desktop/PROJECT_PERSO/taskflow/templates/project/index.html.twig</code></li>
-    </ul>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for project in projects %}
+            <tr>
+                <td>{{ project.id }}</td>
+                <td>{{ project.name }}</td>
+                <td>
+                    {# <a href="{{ path('app_project_show', {'id': project.id}) }}">show</a>
+                    <a href="{{ path('app_project_edit', {'id': project.id}) }}">edit</a>
+                </td> #}
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_project_create') }}">Create new</a>
 </div>
 {% endblock %}

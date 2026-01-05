@@ -16,10 +16,12 @@
         <li>Your controller at <code>/home/rooney/Desktop/PROJECT_PERSO/taskflow/src/Controller/HomeController.php</code></li>
         <li>Your template at <code>/home/rooney/Desktop/PROJECT_PERSO/taskflow/templates/home/index.html.twig</code></li>
     </ul>
+    <a href={{ path('app_project') }}>Project</a>
 
     {% if app.getUser() %}
     <a href={{ path('app_logout') }}>Deconnexion</a>
     <a href={{ path('app_project_create') }}>Create Project</a>
+
     {% else %}
     <a href={{ path('app_login') }}>Connexion</a>
     {% endif %}

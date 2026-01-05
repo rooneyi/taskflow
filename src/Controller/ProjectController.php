@@ -2,13 +2,14 @@
 
 namespace App\Controller;
 
+use App\Entity\User;
+use App\Entity\ValuesObject\ProjectName;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use App\Form\ProjectFormType;
 use Doctrine\ORM\EntityManagerInterface;
-use App\Entity\Project;
-use App\Entity\User;
+use App\Repository\ProjectRepository;
 use Symfony\Component\HttpFoundation\Request;
 
 final class ProjectController extends AbstractController
@@ -19,11 +20,13 @@ final class ProjectController extends AbstractController
             ) {}
 
     #[Route('/project', name: 'app_project')]
-    public function index(): Response
+    public function index(ProjectRepository $projectRepository): Response
     {
 
+        $project = $projectRepository->findAll();
         return $this->render('project/index.html.twig', [
             'controller_name' => 'ProjectController',
+            'projects' => $project,
         ]);
     }
 
@@ -41,7 +44,7 @@ final class ProjectController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             // Crée l'entité Project à partir du DTO
-            $project = Project::create($dto->name, $user);
+            $project = Project::create(new ProjectName($dto->name), $user);
             $this->entityManager->persist($project);
             $this->entityManager->flush();
             return $this->redirectToRoute('app_project');
