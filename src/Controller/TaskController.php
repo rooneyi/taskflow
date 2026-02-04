@@ -24,6 +24,11 @@ final class TaskController extends AbstractController
         Request $request,
         CreateTaskHandler $createTaskHandler,
     ): Response {
+        $user = $this->getUser();
+        if (!$user || $project->owner !== $user) {
+            throw $this->createAccessDeniedException('You do not have access to this project.');
+        }
+
         $form = $this->createForm(TaskFormType::class);
         $form->handleRequest($request);
 
@@ -60,8 +65,12 @@ final class TaskController extends AbstractController
 
         if (!$task) {
             $this->addFlash('error', 'Task not found.');
-
             return $this->redirectToRoute('app_project');
+        }
+
+        $user = $this->getUser();
+        if (!$user || $task->project()->owner !== $user) {
+            throw $this->createAccessDeniedException('You do not have access to this task.');
         }
 
         try {
@@ -74,8 +83,14 @@ final class TaskController extends AbstractController
 
         try {
             $changeStatusHandler(new ChangeStatusCommand($task->id, $taskStatus));
+            if ($request->isXmlHttpRequest()) {
+                return $this->json(['status' => 'success']);
+            }
             $this->addFlash('success', 'Task status updated.');
         } catch (\DomainException $e) {
+            if ($request->isXmlHttpRequest()) {
+                return $this->json(['status' => 'error', 'message' => $e->getMessage()], 400);
+            }
             $this->addFlash('error', $e->getMessage());
         }
 

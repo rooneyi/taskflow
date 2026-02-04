@@ -23,11 +23,15 @@ final class ProjectController extends AbstractController
     #[Route('/project', name: 'app_project')]
     public function index(ProjectRepository $projectRepository): Response
     {
+        $user = $this->getUser();
+        if (!$user) {
+            return $this->redirectToRoute('app_login');
+        }
 
-        $project = $projectRepository->findAll();
+        $projects = $projectRepository->findBy(['owner' => $user]);
+
         return $this->render('project/index.html.twig', [
-            'controller_name' => 'ProjectController',
-            'projects' => $project,
+            'projects' => $projects,
         ]);
     }
 

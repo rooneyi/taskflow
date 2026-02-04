@@ -1,19 +1,62 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Register{% endblock %}
+{% block title %}Sign up — Taskflow{% endblock %}
+
+{% block navbar %}{% endblock %}
 
 {% block body %}
-    <h1>Register</h1>
+<div class="flex flex-col items-center justify-center py-12">
+    <div class="w-full max-w-md">
+        <div class="text-center">
+            <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">Create account</h1>
+            <p class="mt-2 text-sm text-slate-500">Join Taskflow today and start organizing.</p>
+        </div>
 
-    {{ form_errors(registrationForm) }}
+        <div class="mt-10 rounded-3xl bg-white p-8 shadow-xl shadow-slate-200/60 ring-1 ring-slate-200 md:p-10">
+            {% if form_errors(registrationForm) %}
+                <div class="mb-6 flex items-center gap-3 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm font-medium text-rose-800">
+                    <svg class="h-5 w-5 text-rose-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    {{ form_errors(registrationForm) }}
+                </div>
+            {% endif %}
 
-    {{ form_start(registrationForm) }}
-        {{ form_row(registrationForm.email) }}
-        {{ form_row(registrationForm.plainPassword, {
-            label: 'Password'
-        }) }}
-        {{ form_row(registrationForm.agreeTerms) }}
+            {{ form_start(registrationForm, { attr: { class: 'space-y-6' } }) }}
+                <div class="space-y-2">
+                    {{ form_label(registrationForm.email, null, { label_attr: { class: 'text-sm font-bold text-slate-700' } }) }}
+                    {{ form_widget(registrationForm.email, { attr: { 
+                        class: 'block w-full rounded-xl border-slate-200 bg-slate-50/50 px-4 py-3 text-sm transition-all focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10',
+                        placeholder: 'name@company.com'
+                    } }) }}
+                    {{ form_errors(registrationForm.email, { attr: { class: 'text-xs text-rose-500 font-medium mt-1' } }) }}
+                </div>
+                <div class="space-y-2">
+                    {{ form_label(registrationForm.plainPassword, 'Choose Password', { label_attr: { class: 'text-sm font-bold text-slate-700' } }) }}
+                    {{ form_widget(registrationForm.plainPassword, { attr: { 
+                        class: 'block w-full rounded-xl border-slate-200 bg-slate-50/50 px-4 py-3 text-sm transition-all focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10',
+                        placeholder: '••••••••'
+                    } }) }}
+                    {{ form_errors(registrationForm.plainPassword, { attr: { class: 'text-xs text-rose-500 font-medium mt-1' } }) }}
+                </div>
+                
+                <div class="flex items-start gap-3 rounded-xl border border-slate-100 bg-slate-50/30 p-4">
+                    <div class="flex h-5 items-center">
+                        {{ form_widget(registrationForm.agreeTerms, { attr: { class: 'h-4 w-4 rounded-md border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer' } }) }}
+                    </div>
+                    <div class="text-xs leading-5">
+                        {{ form_label(registrationForm.agreeTerms, 'I agree to the Terms of Service and Privacy Policy.', { label_attr: { class: 'font-medium text-slate-600 cursor-pointer' } }) }}
+                    </div>
+                </div>
 
-        <button type="submit" class="btn">Register</button>
-    {{ form_end(registrationForm) }}
+                <button type="submit" class="flex w-full items-center justify-center rounded-xl bg-slate-900 px-6 py-4 text-sm font-bold text-white shadow-xl transition-all hover:bg-slate-800 active:scale-[0.98]">
+                    Create Free Account
+                </button>
+            {{ form_end(registrationForm) }}
+            
+            <p class="mt-8 text-center text-sm text-slate-500">
+                Already have an account? 
+                <a href="{{ path('app_login') }}" class="font-bold text-indigo-600 hover:text-indigo-500 transition-colors">Sign in here</a>
+            </p>
+        </div>
+    </div>
+</div>
 {% endblock %}

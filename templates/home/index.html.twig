@@ -1,29 +1,98 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello HomeController!{% endblock %}
+{% block title %}Taskflow — Dashboard{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
+<div class="space-y-12">
+    {# Hero Section #}
+    <div class="relative overflow-hidden rounded-3xl bg-slate-900 px-8 py-12 text-white shadow-2xl md:px-12 md:py-20">
+        <div class="relative z-10 max-w-2xl">
+            <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl">
+                Manage tasks <span class="bg-gradient-to-r from-indigo-400 to-cyan-400 bg-clip-text text-transparent text-shadow-sm">effortlessly.</span>
+            </h1>
+            <p class="mt-6 text-lg text-slate-300 leading-relaxed">
+                Taskflow is the modern workspace where clarity meets productivity. Organize your projects, track progress, and ship faster with a beautiful interface.
+            </p>
+            <div class="mt-10 flex flex-wrap gap-4">
+                {% if app.user %}
+                    <a href="{{ path('app_project_create') }}" class="inline-flex items-center rounded-full bg-white px-6 py-3 text-sm font-bold text-slate-900 shadow-xl hover:bg-slate-50 transition-all hover:scale-105 active:scale-95">
+                        <svg class="mr-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                        New Project
+                    </a>
+                {% else %}
+                    <a href="{{ path('app_register') }}" class="inline-flex items-center rounded-full bg-indigo-500 px-6 py-3 text-sm font-bold text-white shadow-xl hover:bg-indigo-400 transition-all hover:scale-105 active:scale-95">
+                        Get Started for Free
+                    </a>
+                {% endif %}
+                <a href="{{ path('app_project') }}" class="inline-flex items-center rounded-full bg-slate-800 px-6 py-3 text-sm font-bold text-white transition-all hover:bg-slate-700">
+                    Browse Projects
+                </a>
+            </div>
+        </div>
+        
+        {# Decorative blob #}
+        <div class="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-indigo-600/20 blur-3xl"></div>
+        <div class="absolute -bottom-20 right-20 h-80 w-80 rounded-full bg-blue-500/10 blur-3xl"></div>
+    </div>
 
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {# Projects Card #}
+        <a href="{{ path('app_project') }}" class="group relative flex flex-col justify-between overflow-hidden rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 transition-all hover:shadow-xl hover:ring-indigo-500/50">
+            <div class="relative z-10">
+                <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                </div>
+                <h2 class="text-lg font-bold text-slate-900 tracking-tight">Project Boards</h2>
+                <p class="mt-2 text-sm text-slate-500 leading-relaxed">Access all your active boards and track your team's real-time velocity.</p>
+            </div>
+            <div class="mt-6 flex items-center text-xs font-bold uppercase tracking-wider text-indigo-600 group-hover:translate-x-1 transition-transform">
+                View all boards <span class="ml-1">→</span>
+            </div>
+        </a>
 
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>/home/rooney/Desktop/PROJECT_PERSO/taskflow/src/Controller/HomeController.php</code></li>
-        <li>Your template at <code>/home/rooney/Desktop/PROJECT_PERSO/taskflow/templates/home/index.html.twig</code></li>
-    </ul>
-    <a href={{ path('app_project') }}>Project</a>
+        {% if not app.user %}
+            {# Authentication Card #}
+            <a href="{{ path('app_login') }}" class="group relative flex flex-col justify-between overflow-hidden rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 transition-all hover:shadow-xl hover:ring-emerald-500/50">
+                <div class="relative z-10">
+                    <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
+                    </div>
+                    <h2 class="text-lg font-bold text-slate-900 tracking-tight">Secure Access</h2>
+                    <p class="mt-2 text-sm text-slate-500 leading-relaxed">Sign in to sync your tasks across all devices and collaborate with others.</p>
+                </div>
+                <div class="mt-6 flex items-center text-xs font-bold uppercase tracking-wider text-emerald-600 group-hover:translate-x-1 transition-transform">
+                    Login to your account <span class="ml-1">→</span>
+                </div>
+            </a>
+        {% else %}
+             {# Quick Action Card #}
+            <a href="{{ path('app_project_create') }}" class="group relative flex flex-col justify-between overflow-hidden rounded-2xl bg-indigo-600 p-6 shadow-lg shadow-indigo-200 transition-all hover:scale-[1.02] hover:shadow-indigo-300">
+                <div class="relative z-10">
+                    <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white/20 text-white">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+                    </div>
+                    <h2 class="text-lg font-bold text-white tracking-tight">Create Board</h2>
+                    <p class="mt-2 text-sm text-indigo-100 leading-relaxed">Start a new project board and invite your team to start collaborating.</p>
+                </div>
+                <div class="mt-6 flex items-center text-xs font-bold uppercase tracking-wider text-white group-hover:translate-x-1 transition-transform">
+                    Launch New Project <span class="ml-1">→</span>
+                </div>
+            </a>
+        {% endif %}
 
-    {% if app.getUser() %}
-    <a href={{ path('app_logout') }}>Deconnexion</a>
-    <a href={{ path('app_project_create') }}>Create Project</a>
-
-    {% else %}
-    <a href={{ path('app_login') }}>Connexion</a>
-    {% endif %}
+        {# Support/Help Card #}
+        <div class="group relative flex flex-col justify-between overflow-hidden rounded-2xl bg-slate-50 p-6 shadow-sm ring-1 ring-slate-200 transition-all">
+            <div class="relative z-10">
+                <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-slate-200 text-slate-600">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <h2 class="text-lg font-bold text-slate-900 tracking-tight">Need Help?</h2>
+                <p class="mt-2 text-sm text-slate-500 leading-relaxed">Check our documentation to learn how to master Taskflow workflows.</p>
+            </div>
+            <div class="mt-6 flex items-center text-xs font-bold uppercase tracking-wider text-slate-400">
+                Coming Soon
+            </div>
+        </div>
+    </div>
 </div>
 {% endblock %}

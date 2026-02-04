@@ -1,97 +1,218 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Tasks · {{ project.name }}{% endblock %}
+{% block title %}Tasks — {{ project.name }}{% endblock %}
 
 {% block body %}
-<div class="mb-6 flex items-center justify-between">
+<div class="mb-10 flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
     <div>
-        <h1 class="text-2xl font-semibold text-slate-900">Tasks</h1>
-        <p class="text-sm text-slate-500">Project: <span class="font-medium">{{ project.name }}</span></p>
+        <div class="flex items-center gap-2 text-sm font-medium text-slate-500">
+            <a href="{{ path('app_project') }}" class="hover:text-indigo-600">Projects</a>
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            <span class="text-slate-900">{{ project.name }}</span>
+        </div>
+        <h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-900">Project Board</h1>
     </div>
-    <a href="{{ path('app_project') }}" class="text-sm text-slate-500 hover:text-slate-700">← Back to projects</a>
+    <a href="{{ path('app_project') }}" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-slate-900">
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        Back to projects
+    </a>
 </div>
 
 {% for label, messages in app.flashes %}
     {% for message in messages %}
-        <div class="mb-3 rounded-md border px-4 py-2 text-sm {{ label == 'success' ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-rose-200 bg-rose-50 text-rose-800' }}">
+        <div class="mb-6 flex items-center gap-3 rounded-xl border p-4 text-sm font-medium shadow-sm {{ label == 'success' ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-rose-200 bg-rose-50 text-rose-800' }}">
+            <div class="{{ label == 'success' ? 'text-emerald-500' : 'text-rose-500' }}">
+                {% if label == 'success' %}
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                {% else %}
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                {% endif %}
+            </div>
             {{ message }}
         </div>
     {% endfor %}
 {% endfor %}
 
-<div class="grid gap-6 lg:grid-cols-[minmax(0,2fr),minmax(0,3fr)]">
-    <div class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
-        <h2 class="mb-4 text-sm font-semibold text-slate-700">Create a new task</h2>
-        {{ form_start(form, { attr: { class: 'space-y-4' } }) }}
-            <div>
-                {{ form_label(form.title, null, { label_attr: { class: 'block text-sm font-medium text-slate-700 mb-1' } }) }}
-                {{ form_widget(form.title, { attr: { class: 'block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm' } }) }}
-                {{ form_errors(form.title) }}
+<div class="grid gap-8 lg:grid-cols-[380px,1fr]" data-controller="view-toggle">
+    {# Sidebar: Form #}
+    <div class="space-y-6">
+        <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 text-center sm:text-left">
+            <h2 class="text-lg font-bold text-slate-900">Task Management</h2>
+            <p class="mt-1 text-sm text-slate-500">Choose your preferred view.</p>
+            
+            <div class="mt-6 flex p-1 bg-slate-100 rounded-xl">
+                <button data-action="click->view-toggle#switch" data-view="list" class="flex-1 py-2 text-sm font-bold rounded-lg transition-all bg-white shadow-sm text-slate-900">
+                    List View
+                </button>
+                <button data-action="click->view-toggle#switch" data-view="board" class="flex-1 py-2 text-sm font-bold rounded-lg transition-all text-slate-500 hover:text-slate-700">
+                    Kanban Board
+                </button>
             </div>
-            <div>
-                {{ form_label(form.description, null, { label_attr: { class: 'block text-sm font-medium text-slate-700 mb-1' } }) }}
-                {{ form_widget(form.description, { attr: { class: 'block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm', rows: 3 } }) }}
-                {{ form_errors(form.description) }}
-            </div>
-            <button class="inline-flex items-center rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-500" type="submit">Create task</button>
-        {{ form_end(form) }}
+        </div>
+
+        <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+            <h2 class="text-lg font-bold text-slate-900">Quick Create</h2>
+            <p class="mt-1 text-sm text-slate-500">Add a new task to this project.</p>
+            
+            {{ form_start(form, { attr: { class: 'mt-6 space-y-5' } }) }}
+                <div class="space-y-2">
+                    {{ form_label(form.title, null, { label_attr: { class: 'text-sm font-bold text-slate-700' } }) }}
+                    {{ form_widget(form.title, { attr: { 
+                        class: 'block w-full rounded-xl border-slate-200 bg-slate-50/50 px-4 py-2.5 text-sm transition-all focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10',
+                        placeholder: 'What needs to be done?'
+                    } }) }}
+                    {{ form_errors(form.title, { attr: { class: 'text-xs text-rose-500 font-medium mt-1' } }) }}
+                </div>
+                <div class="space-y-2">
+                    {{ form_label(form.description, null, { label_attr: { class: 'text-sm font-bold text-slate-700' } }) }}
+                    {{ form_widget(form.description, { attr: { 
+                        class: 'block w-full rounded-xl border-slate-200 bg-slate-50/50 px-4 py-2.5 text-sm transition-all focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10',
+                        rows: 3,
+                        placeholder: 'Any further details...'
+                    } }) }}
+                    {{ form_errors(form.description, { attr: { class: 'text-xs text-rose-500 font-medium mt-1' } }) }}
+                </div>
+                <button class="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-indigo-100 transition-all hover:bg-indigo-500 active:scale-[0.98]" type="submit">
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                    Create Task
+                </button>
+            {{ form_end(form) }}
+        </div>
     </div>
 
-    <div class="rounded-xl bg-white shadow-sm ring-1 ring-slate-200">
-        <div class="flex items-center justify-between border-b border-slate-200 px-5 py-3">
-            <h2 class="text-sm font-semibold text-slate-700">Existing tasks</h2>
-            <span class="text-xs text-slate-500">{{ tasks|length }} task(s)</span>
-        </div>
-        <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-slate-200 text-sm">
-                <thead class="bg-slate-50">
-                <tr>
-                    <th class="px-4 py-2 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">ID</th>
-                    <th class="px-4 py-2 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Title</th>
-                    <th class="px-4 py-2 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Description</th>
-                    <th class="px-4 py-2 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Status</th>
-                    <th class="px-4 py-2 text-right text-xs font-semibold uppercase tracking-wide text-slate-500">Actions</th>
-                </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100 bg-white">
-                {% for task in tasks %}
-                    <tr class="hover:bg-slate-50">
-                        <td class="px-4 py-2 text-slate-700">{{ task.id }}</td>
-                        <td class="px-4 py-2 font-medium text-slate-900">{{ task.title }}</td>
-                        <td class="px-4 py-2 text-slate-600">{{ task.description ? task.description.value : '' }}</td>
-                        <td class="px-4 py-2">
-                            <span class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium
-                                {% if task.status.value == 'todo' %}bg-slate-100 text-slate-700
-                                {% elseif task.status.value == 'in_progress' %}bg-amber-100 text-amber-800
-                                {% else %}bg-emerald-100 text-emerald-800{% endif %}">
-                                {{ task.status.value|replace({'_': ' '})|title }}
-                            </span>
-                        </td>
-                        <td class="px-4 py-2 text-right">
-                            {% if task.status.value != 'completed' %}
-                                <div class="inline-flex gap-1">
-                                    <form method="post" action="{{ path('app_task_change_status', {id: task.id, status: 'todo'}) }}">
-                                        <button class="rounded-md border border-slate-300 px-2 py-1 text-xs text-slate-700 hover:bg-slate-50" type="submit">TODO</button>
-                                    </form>
-                                    <form method="post" action="{{ path('app_task_change_status', {id: task.id, status: 'in_progress'}) }}">
-                                        <button class="rounded-md border border-amber-300 px-2 py-1 text-xs text-amber-800 hover:bg-amber-50" type="submit">In progress</button>
-                                    </form>
-                                    <form method="post" action="{{ path('app_task_change_status', {id: task.id, status: 'completed'}) }}">
-                                        <button class="rounded-md border border-emerald-300 px-2 py-1 text-xs text-emerald-800 hover:bg-emerald-50" type="submit">Completed</button>
-                                    </form>
-                                </div>
+    {# Main Content #}
+    <div class="space-y-4">
+        {# List View #}
+        <div data-view-toggle-target="view" data-name="list" class="space-y-4">
+            <div class="flex items-center justify-between px-2">
+                <h2 class="text-sm font-bold uppercase tracking-widest text-slate-400">Board Overview</h2>
+                <div class="flex items-center gap-2 text-xs font-bold text-slate-500">
+                    <span class="flex h-5 items-center rounded-full bg-slate-100 px-2">{{ tasks|length }}</span>
+                    <span>Active Tasks</span>
+                </div>
+            </div>
+
+            <div class="rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-slate-50/50 border-b border-slate-100">
+                            <tr>
+                                <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-400">Task Information</th>
+                                <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-400">Status</th>
+                                <th class="px-6 py-4 text-right text-xs font-bold uppercase tracking-wider text-slate-400">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            {% for task in tasks %}
+                                <tr class="group hover:bg-slate-50/50 transition-colors">
+                                    <td class="px-6 py-5">
+                                        <div class="flex flex-col">
+                                            <span class="font-bold text-slate-900">{{ task.title }}</span>
+                                            <span class="mt-1 text-sm text-slate-500 line-clamp-1">{{ task.description ? task.description.value : 'No description provided.' }}</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-5">
+                                        {% set status_class = 'bg-slate-100 text-slate-600 border-slate-200' %}
+                                        {% if task.status.value == 'in_progress' %}{% set status_class = 'bg-amber-50 text-amber-700 border-amber-200' %}{% endif %}
+                                        {% if task.status.value == 'completed' %}{% set status_class = 'bg-emerald-50 text-emerald-700 border-emerald-200' %}{% endif %}
+                                        
+                                        <span class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider {{ status_class }}">
+                                            <span class="h-1.5 w-1.5 rounded-full {{ task.status.value == 'todo' ? 'bg-slate-400' : (task.status.value == 'in_progress' ? 'bg-amber-400' : 'bg-emerald-400') }}"></span>
+                                            {{ task.status.value|replace({'_': ' '}) }}
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-5">
+                                        <div class="flex items-center justify-end gap-2">
+                                            {% if task.status.value != 'completed' %}
+                                                <div class="flex items-center rounded-lg bg-slate-100 p-1 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+                                                    <form method="post" action="{{ path('app_task_change_status', {id: task.id, status: 'todo'}) }}">
+                                                        <button class="rounded-md px-2 py-1 text-[10px] font-bold uppercase tracking-tight hover:bg-white hover:text-slate-900 {{ task.status.value == 'todo' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500' }}" type="submit">Todo</button>
+                                                    </form>
+                                                    <form method="post" action="{{ path('app_task_change_status', {id: task.id, status: 'in_progress'}) }}">
+                                                        <button class="rounded-md px-2 py-1 text-[10px] font-bold uppercase tracking-tight hover:bg-white hover:text-slate-900 {{ task.status.value == 'in_progress' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500' }}" type="submit">Doing</button>
+                                                    </form>
+                                                    <form method="post" action="{{ path('app_task_change_status', {id: task.id, status: 'completed'}) }}">
+                                                        <button class="rounded-md px-2 py-1 text-[10px] font-bold uppercase tracking-tight hover:bg-white hover:text-emerald-600" type="submit">Done</button>
+                                                    </form>
+                                                </div>
+                                            {% else %}
+                                                <span class="text-xs font-semibold text-emerald-500 flex items-center gap-1">
+                                                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                                    <span class="hidden sm:inline">Archived</span>
+                                                </span>
+                                            {% endif %}
+                                        </div>
+                                    </td>
+                                </tr>
                             {% else %}
-                                <span class="text-xs text-slate-400">Completed</span>
-                            {% endif %}
-                        </td>
-                    </tr>
-                {% else %}
-                    <tr>
-                        <td colspan="5" class="px-4 py-4 text-center text-sm text-slate-500">No tasks yet.</td>
-                    </tr>
+                                <tr>
+                                    <td colspan="3" class="px-6 py-20 text-center">
+                                        <div class="mx-auto flex max-w-xs flex-col items-center">
+                                            <div class="rounded-full bg-slate-100 p-3 text-slate-400">
+                                                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                                            </div>
+                                            <h3 class="mt-4 text-sm font-semibold text-slate-900">No tasks found</h3>
+                                            <p class="mt-1 text-sm text-slate-500">Break down your project into small, manageable items.</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        {# Board View #}
+        <div data-view-toggle-target="view" data-name="board" class="hidden h-full">
+            <div 
+                class="flex gap-6 overflow-x-auto pb-6"
+                data-controller="kanban"
+                data-kanban-update-url-value="{{ path('app_task_change_status', {id: 'ID_PLACEHOLDER', status: 'STATUS_PLACEHOLDER'}) }}"
+            >
+                {# Columns #}
+                {% set columns = [
+                    {title: 'To Do', id: 'todo', color: 'slate'},
+                    {title: 'In Progress', id: 'in_progress', color: 'amber'},
+                    {title: 'Completed', id: 'completed', color: 'emerald'}
+                ] %}
+
+                {% for column in columns %}
+                    <div class="flex-shrink-0 w-80 flex flex-col gap-4">
+                        <div class="flex items-center justify-between px-1">
+                            <h3 class="text-sm font-bold uppercase tracking-widest text-slate-400 flex items-center gap-2">
+                                <span class="h-2 w-2 rounded-full bg-{{ column.id == 'todo' ? 'slate-400' : (column.id == 'in_progress' ? 'amber-400' : 'emerald-400') }}"></span>
+                                {{ column.title }}
+                            </h3>
+                            <span class="text-xs font-bold text-slate-300">
+                                {{ tasks|filter(t => t.status.value == column.id)|length }}
+                            </span>
+                        </div>
+                        
+                        <div 
+                            class="flex-1 min-h-[300px] rounded-2xl bg-slate-50/50 p-3 space-y-3 ring-1 ring-inset ring-slate-100/50"
+                            data-kanban-column="{{ column.id }}"
+                        >
+                            {% for task in tasks|filter(t => t.status.value == column.id) %}
+                                <div 
+                                    class="bg-white p-4 rounded-xl shadow-sm ring-1 ring-slate-200 cursor-grab active:cursor-grabbing hover:ring-indigo-500/50 transition-all group"
+                                    data-task-id="{{ task.id }}"
+                                >
+                                    <h4 class="text-sm font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">{{ task.title }}</h4>
+                                    <p class="mt-1 text-xs text-slate-500 line-clamp-2">{{ task.description ? task.description.value : 'No description' }}</p>
+                                    
+                                    <div class="mt-4 flex items-center justify-between">
+                                        <span class="text-[10px] font-bold text-slate-300 tracking-tight">#{{ task.id }}</span>
+                                        <div class="h-5 w-5 rounded-full bg-slate-100 flex items-center justify-center text-[10px] font-bold text-slate-400 group-hover:bg-indigo-50 group-hover:text-indigo-600 transition-colors">
+                                            {{ task.title|slice(0, 1)|upper }}
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
                 {% endfor %}
-                </tbody>
-            </table>
+            </div>
         </div>
     </div>
 </div>
