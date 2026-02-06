@@ -1,0 +1,29 @@
+{# Team Members Invitation Card #}
+<div class="rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 p-6 text-white shadow-lg">
+    <h2 class="text-sm font-bold uppercase tracking-widest text-slate-400">Team Members</h2>
+    
+    <div class="mt-4 flex flex-wrap gap-2">
+        <div class="h-8 w-8 rounded-full bg-indigo-500 border-2 border-slate-700 flex items-center justify-center text-[10px] font-bold text-white shadow-sm" title="{{ project.owner.email }} (Owner)">
+            {{ project.owner.email|slice(0, 2)|upper }}
+        </div>
+        {% for member in project.members %}
+             {% if member != project.owner %}
+                <div class="h-8 w-8 rounded-full bg-slate-600 border-2 border-slate-700 flex items-center justify-center text-[10px] font-bold text-white shadow-sm" title="{{ member.email }}">
+                    {{ member.email|slice(0, 2)|upper }}
+                </div>
+             {% endif %}
+        {% endfor %}
+    </div>
+
+    <hr class="my-6 border-slate-700/50">
+
+    <h3 class="text-sm font-bold text-white">Invite new member</h3>
+    <p class="mt-1 text-xs text-slate-400">Collaborate with your team.</p>
+
+    <form action="{{ path('app_project_invite', {id: project.id}) }}" method="post" class="mt-4 space-y-3">
+        <input type="email" name="email" required placeholder="colleague@example.com" class="w-full rounded-lg border-0 bg-slate-700/50 px-3 py-2 text-sm text-white placeholder-slate-400 focus:ring-2 focus:ring-indigo-500">
+        <button type="submit" class="w-full rounded-lg bg-indigo-600 px-3 py-2 text-xs font-bold text-white hover:bg-indigo-500 transition-colors">
+            Send Invitation
+        </button>
+    </form>
+</div>

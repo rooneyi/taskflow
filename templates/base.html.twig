@@ -31,6 +31,7 @@
                     <div class="hidden md:flex items-center gap-6 text-sm font-medium">
                         <a href="{{ path('app_home') }}" class="text-slate-600 hover:text-indigo-600 transition-colors">Dashboard</a>
                         <a href="{{ path('app_project') }}" class="text-slate-600 hover:text-indigo-600 transition-colors">Projects</a>
+                        <a href="{{ path('app_my_tasks') }}" class="text-slate-600 hover:text-indigo-600 transition-colors">My Tasks</a>
                     </div>
 
                     <div class="h-4 w-px bg-slate-200 hidden md:block"></div>
@@ -63,6 +64,7 @@
             <div data-mobile-menu-target="menu" class="hidden md:hidden border-t border-slate-100 bg-white px-6 py-4 space-y-4">
                 <a href="{{ path('app_home') }}" class="block text-sm font-bold text-slate-900">Dashboard</a>
                 <a href="{{ path('app_project') }}" class="block text-sm font-bold text-slate-900">Projects</a>
+                <a href="{{ path('app_my_tasks') }}" class="block text-sm font-bold text-slate-900">My Tasks</a>
                 <hr class="border-slate-100">
                 {% if app.user %}
                     <a href="{{ path('app_logout') }}" class="block text-sm font-bold text-rose-600">Logout</a>

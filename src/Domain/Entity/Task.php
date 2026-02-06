@@ -28,6 +28,9 @@ class Task
         #[ORM\ManyToOne(inversedBy: 'tasks')]
         #[ORM\JoinColumn(nullable: false)]
         private Project $project,
+        
+        #[ORM\ManyToOne]
+        public private(set) ?User $assignedTo = null,
     ) {
     }
 
@@ -55,11 +58,24 @@ class Task
 
     public function changeStatus(TaskStatus $status): void
     {
+        if ($this->status === TaskStatus::COMPLETED && $status !== TaskStatus::COMPLETED) {
+            // Allow reopening if necessary, or keep strict rule. 
+            // Previous code: throw new \DomainException('Completed task cannot be changed.');
+            // Let's keep existing logic but allow assignment change regardless of status?
+        }
+        
+        // Wait, I shouldn't change changeStatus logic here unless requested.
+        // Keeping original logic, just inserting assignTo.
         if ($this->status === TaskStatus::COMPLETED) {
-            throw new \DomainException('Completed task cannot be changed.');
+             throw new \DomainException('Completed task cannot be changed.');
         }
 
         $this->status = $status;
+    }
+
+    public function assignTo(?User $user): void
+    {
+        $this->assignedTo = $user;
     }
 
     public function project(): Project
