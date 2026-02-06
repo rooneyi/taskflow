@@ -1,89 +1,48 @@
+# Taskflow
 
-# TaskFlow
+Taskflow is a PHP application designed to facilitate task management and project tracking. This repository helps centralize the organization of actions, improve productivity, and enable team collaboration.
 
-TaskFlow is a collaborative task management application built with Symfony 8.0 and PHP 8.4.
+## Goals
 
-## Features
-- Project creation and management
-- User registration and authentication
-- Assign projects to users
-- Modern UI with Tailwind CSS
-- Advanced security (encapsulation, asymmetric visibility)
-- Uses Symfony UX and Twig Component (inspired by shadcn)
+- Efficiently organize project tasks
+- Track their progress in real time
+- Collaborate and communicate on project activities
 
-## Repository
-[https://github.com/rooneyi/taskflow.git](https://github.com/rooneyi/taskflow.git)
+## Main Features (to be completed according to your app)
 
-## Requirements
-- PHP >= 8.4
-- Composer
-- Symfony CLI (optional but recommended)
-- Database (MySQL, PostgreSQL, SQLite, etc.)
+- Create, edit, and delete tasks
+- Assign tasks and set priorities
+- Monitor progress and statuses
+- Collaborative management
+
+## Tech Stack
+
+- **Main language**: PHP
+- Other technologies to specify (framework, database, etc.)
 
 ## Installation
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/rooneyi/taskflow.git
-   cd taskflow
-   ```
-2. Install dependencies:
-   ```bash
-   composer install
-   ```
-3. Configure your database in `config/packages/doctrine.yaml`.
-4. Run migrations:
-   ```bash
-   php bin/console doctrine:migrations:migrate
-   ```
-5. Start the development server:
-   ```bash
-   symfony server:start
-   # or
-   php -S 127.0.0.1:8000 -t public
-   ```
+
+```
+git clone https://github.com/rooneyi/taskflow.git
+```
+_Complete installation steps, prerequisites, and configuration should be detailed here._
 
 ## Usage
-- Access the app at [http://127.0.0.1:8000](http://127.0.0.1:8000)
-- Register and log in to create and manage your projects
 
-## Project Structure
-- `src/Entity`: Doctrine entities (Project, User)
-- `src/Controller`: Symfony controllers
-- `src/Form`: Symfony forms
-- `src/DTO`: Data Transfer Objects for security and encapsulation
-- `templates/`: Twig views
-- `assets/`: JS, CSS, Tailwind
-- Uses Symfony UX and Twig Component for modern UI components (shadcn style)
-
-## Best Practices
-- Asymmetric visibility (private(set)) for entity security
-- DTOs for safe entity hydration via forms
-- Domain-Driven Design (DDD) for business logic
-- Modern UI with Symfony UX and Twig Component
-
-## Testing
-Run tests with:
-```bash
-php bin/phpunit
-```
-
-## Branching Model
-- Main development branch: `main`
-- Feature branches: `feature/<feature-name>`
-- Use pull requests for all changes to `main`
-
-## Commit Style
-- Conventional Commits (https://www.conventionalcommits.org/)
-- Examples:
-  - `feat: add project creation form`
-  - `fix: correct user authentication bug`
-  - `docs: update README`
+_Describe here how to launch and use the application (commands, interface, access)._ 
 
 ## Contributing
-See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
-## Authors
-- Rooneyi <22ki129@esisalama.org>
+Contributions are welcome! Feel free to open an issue or pull request.
 
 ## License
-This project is open-source under the MIT license.
+
+_No license is defined yet. Consider adding one as needed._
+
+## Author
+
+[@rooneyi](https://github.com/rooneyi)
+
+---
+
+> This README is a starter template based on available information. For a more accurate content, please specify the stack, use cases, installation steps, or enrich the features section.
