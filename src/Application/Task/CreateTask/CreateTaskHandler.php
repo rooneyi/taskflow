@@ -2,8 +2,8 @@
 
 namespace App\Application\Task\CreateTask;
 
-use App\Entity\Project;
-use App\Entity\ValuesObject\TaskDescription;
+use App\Domain\Entity\Project;
+use App\Domain\ValuesObject\TaskDescription;
 use App\Repository\ProjectRepository;
 use Doctrine\ORM\EntityManagerInterface;
 

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Entity\ValuesObject;
+namespace App\Domain\ValuesObject;
 
 use Doctrine\ORM\Mapping as ORM;
 

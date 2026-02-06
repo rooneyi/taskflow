@@ -2,9 +2,9 @@
 
 namespace App\Security\Voter;
 
-use App\Entity\Project;
-use App\Entity\ProjectMember;
-use App\Entity\User;
+use App\Domain\Entity\Project;
+use App\Domain\Entity\ProjectMember;
+use App\Domain\Entity\User;
 use App\Enum\ProjectRole;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;

@@ -2,7 +2,7 @@
 
 namespace App\Application\Task\ChangeStatus;
 
-use App\Enum\TaskStatus;
+use App\Domain\Enum\TaskStatus;
 
 final class ChangeStatusCommand
 {

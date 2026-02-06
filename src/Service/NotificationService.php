@@ -2,9 +2,9 @@
 
 namespace App\Service;
 
-use App\Entity\Project;
-use App\Entity\Task;
-use App\Entity\User;
+use App\Domain\Entity\Project;
+use App\Domain\Entity\Task;
+use App\Domain\Entity\User;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Address;

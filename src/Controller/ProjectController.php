@@ -2,9 +2,9 @@
 
 namespace App\Controller;
 
-use App\Entity\User;
-use App\Entity\Project;
-use App\Entity\ValuesObject\ProjectName;
+use App\Domain\Entity\User;
+use App\Domain\Entity\Project;
+use App\Domain\ValuesObject\ProjectName;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;

@@ -2,7 +2,7 @@
 
 namespace App\Application\Task\ChangeStatus;
 
-use App\Entity\Task;
+use App\Domain\Entity\Task;
 use App\Repository\TaskRepository;
 use Doctrine\ORM\EntityManagerInterface;
 

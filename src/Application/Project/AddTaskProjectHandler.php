@@ -2,7 +2,7 @@
 
 namespace App\Application\Project;
 
-use App\Entity\ValuesObject\TaskDescription;
+use App\Domain\ValuesObject\TaskDescription;
 use App\Repository\ProjectRepository;
 use Doctrine\ORM\EntityManagerInterface;
 

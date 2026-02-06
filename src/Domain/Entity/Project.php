@@ -1,14 +1,15 @@
 <?php
 
-namespace App\Entity;
+namespace App\Domain\Entity;
 
-use App\Entity\ValuesObject\ProjectName;
-use App\Entity\ValuesObject\TaskDescription;
-use App\Enum\TaskStatus;
+use App\Domain\ValuesObject\ProjectName;
+use App\Domain\ValuesObject\TaskDescription;
+use App\Domain\Enum\TaskStatus;
 use App\Repository\ProjectRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use App\Enum\ProjectRole;
 
 #[ORM\Entity(repositoryClass: ProjectRepository::class)]
 final class Project
@@ -36,7 +37,7 @@ final class Project
     ) {
         $this->tasks = new ArrayCollection();
         $this->projectMembers = new ArrayCollection();
-        $this->addMember($owner, \App\Enum\ProjectRole::OWNER);
+        $this->addMember($owner, ProjectRole::OWNER);
     }
 
     /* ================= Domain behavior ================= */
@@ -46,7 +47,7 @@ final class Project
         return new self($name, $owner);
     }
 
-    public function addMember(User $user, \App\Enum\ProjectRole $role = \App\Enum\ProjectRole::MEMBER): ProjectMember
+    public function addMember(User $user, ProjectRole $role = ProjectRole::MEMBER): ProjectMember
     {
         foreach ($this->projectMembers as $projectMember) {
             if ($projectMember->getUser() === $user) {

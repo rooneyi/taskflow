@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Entity;
+namespace App\Domain\Entity;
 
-use App\Entity\ValuesObject\TaskDescription;
-use App\Enum\TaskStatus;
+use App\Domain\ValuesObject\TaskDescription;
+use App\Domain\Enum\TaskStatus;
 use App\Repository\TaskRepository;
 use Doctrine\ORM\Mapping as ORM;
 

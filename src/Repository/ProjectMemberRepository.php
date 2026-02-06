@@ -2,7 +2,7 @@
 
 namespace App\Repository;
 
-use App\Entity\ProjectMember;
+use App\Domain\Entity\ProjectMember;
 use Doctrine\Bundle\Bundle\AbstractServiceBundle\DependencyInjection\Compiler\ContainerAliasPass;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
