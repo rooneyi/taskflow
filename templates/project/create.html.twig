@@ -1,11 +1,37 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Create Project{% endblock %}
+{% block title %}New Project — Taskflow{% endblock %}
 
 {% block body %}
-<h1>Create a new Project</h1>
-{{ form_start(form) }}
-    {{ form_row(form.name) }}
-    <button class="btn">Create Project</button>
-{{ form_end(form) }}
+<div class="flex flex-col items-center justify-center py-12">
+    <div class="w-full max-w-md">
+        <div class="text-center">
+            <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">Create new board</h1>
+            <p class="mt-2 text-sm text-slate-500">Give your project a name to start tracking tasks.</p>
+        </div>
+
+        <div class="mt-10 rounded-3xl bg-white p-8 shadow-xl shadow-slate-200/60 ring-1 ring-slate-200 md:p-10">
+            {{ form_start(form, { attr: { class: 'space-y-6' } }) }}
+                <div class="space-y-2">
+                    {{ form_label(form.name, null, { label_attr: { class: 'text-sm font-bold text-slate-700' } }) }}
+                    {{ form_widget(form.name, { attr: { 
+                        class: 'block w-full rounded-xl border-slate-200 bg-slate-50/50 px-4 py-3 text-sm transition-all focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10',
+                        placeholder: 'e.g. Website Redesign'
+                    } }) }}
+                    {{ form_errors(form.name, { attr: { class: 'text-xs text-rose-500 font-medium mt-1' } }) }}
+                </div>
+
+                <div class="flex flex-col gap-4">
+                    <button class="flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-6 py-4 text-sm font-bold text-white shadow-xl transition-all hover:bg-slate-800 active:scale-[0.98]" type="submit">
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                        Initialize Project
+                    </button>
+                    <a href="{{ path('app_project') }}" class="text-center text-sm font-bold text-slate-500 hover:text-slate-900 transition-colors">
+                        Discard & Return
+                    </a>
+                </div>
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div>
 {% endblock %}

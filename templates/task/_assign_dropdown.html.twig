@@ -1,0 +1,75 @@
+{# Task Assignment Dropdown Component #}
+<div 
+    class="relative inline-block"
+    data-controller="task-assign"
+    data-task-assign-task-id-value="{{ task.id }}"
+    data-task-assign-assign-url-value="{{ path('app_task_assign', {id: task.id, userId: 'USER_ID_PLACEHOLDER'}) }}"
+    data-task-assign-unassign-url-value="{{ path('app_task_unassign', {id: task.id}) }}"
+>
+    {# Trigger Button #}
+    <button 
+        type="button"
+        data-task-assign-target="button"
+        data-action="click->task-assign#toggleDropdown"
+        class="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50 hover:border-slate-300 transition-colors"
+    >
+        {% if task.assignedTo %}
+            <div class="h-4 w-4 rounded-full bg-indigo-100 flex items-center justify-center text-[8px] font-bold text-indigo-700">
+                {{ task.assignedTo.email|slice(0, 2)|upper }}
+            </div>
+            <span>{{ task.assignedTo.email|split('@')[0]|slice(0, 10) }}</span>
+        {% else %}
+            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+            </svg>
+            <span>Assign</span>
+        {% endif %}
+        <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+        </svg>
+    </button>
+
+    {# Dropdown Menu #}
+    <div 
+        data-task-assign-target="dropdown"
+        class="hidden absolute right-0 mt-2 w-56 rounded-xl bg-white shadow-xl ring-1 ring-slate-200 z-10"
+    >
+        <div class="p-2">
+            <div class="px-3 py-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+                Assign to
+            </div>
+            
+            {# Project Members List #}
+                <div class="max-h-48 overflow-y-auto">
+                    {% for member in project.members %}
+                        <button
+                            type="button"
+                            data-action="click->task-assign#assignMember"
+                            data-user-id="{{ member.id }}"
+                            data-user-email="{{ member.email }}"
+                            data-user-initials="{{ member.email|slice(0, 2)|upper }}"
+                            class="w-full flex items-center gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 rounded-lg transition-colors {{ task.assignedTo and task.assignedTo.id == member.id ? 'bg-indigo-50 text-indigo-700' : '' }}"
+                        >
+                            <div class="h-6 w-6 rounded-full {{ member.id == project.owner.id ? 'bg-indigo-500' : 'bg-slate-400' }} flex items-center justify-center text-[10px] font-bold text-white">
+                                {{ member.email|slice(0, 2)|upper }}
+                            </div>
+                            <div class="flex-1 text-left">
+                                <div class="font-medium">{{ member.email|split('@')[0] }}</div>
+                                <div class="text-xs text-slate-500">{{ member.email }}</div>
+                            </div>
+                            {% if member.id == project.owner.id %}
+                                <span class="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">OWNER</span>
+                            {% endif %}
+                            {% if task.assignedTo and task.assignedTo.id == member.id %}
+                                <svg class="h-4 w-4 text-indigo-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                            {% endif %}
+                        </button>
+                    {% endfor %}
+                </div>
+
+                
+        </div>
+    </div>
+</div>

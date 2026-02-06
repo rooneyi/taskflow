@@ -32,14 +32,14 @@ class RegistrationController extends AbstractController
             $plainPassword = $form->get('plainPassword')->getData();
 
             // encode the plain password
-            $user = User::create($email, $plainPassword, $userPasswordHasher);
+            $user = User::create($email, $plainPassword, $this->userPasswordHasher);
 
-            $entityManager->persist($user);
-            $entityManager->flush();
+            $this->entityManager->persist($user);
+            $this->entityManager->flush();
 
             // do anything else you need here, like send an email
 
-            return $security->login($user, Authenticator::class, 'main');
+            return $this->security->login($user, Authenticator::class, 'main');
         }
 
         return $this->render('registration/register.html.twig', [

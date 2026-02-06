@@ -1,28 +1,65 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Log in!{% endblock %}
+{% block title %}Sign in — Taskflow{% endblock %}
+
+{% block navbar %}{% endblock %}
 
 {% block body %}
-<form method="post">
-    {% if error %}
-        <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
-    {% endif %}
-
-    {% if app.user %}
-        <div class="mb-3">
-            You are logged in as {{ app.user.userIdentifier }}, <a href="{{ logout_path() }}">Logout</a>
+<div class="flex flex-col items-center justify-center py-12">
+    <div class="w-full max-w-md">
+        <div class="text-center">
+            <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">Welcome back</h1>
+            <p class="mt-2 text-sm text-slate-500">Sign in to manage your productivity.</p>
         </div>
-    {% endif %}
 
-    <h1 class="h3 mb-3 font-weight-normal">Please sign in</h1>
-    <label for="inputEmail">Email</label>
-    <input type="email" value="{{ last_username }}" name="email" id="inputEmail" class="form-control" autocomplete="email" required autofocus>
-    <label for="inputPassword">Password</label>
-    <input type="password" name="password" id="inputPassword" class="form-control" autocomplete="current-password" required>
-    <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+        <div class="mt-10 rounded-3xl bg-white p-8 shadow-xl shadow-slate-200/60 ring-1 ring-slate-200 md:p-10">
+            {% if error %}
+                <div class="mb-6 flex items-center gap-3 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm font-medium text-rose-800">
+                    <svg class="h-5 w-5 text-rose-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    {{ error.messageKey|trans(error.messageData, 'security') }}
+                </div>
+            {% endif %}
 
-    <button class="btn btn-lg btn-primary" type="submit">
-        Sign in
-    </button>
-</form>
+            {% if app.user %}
+                <div class="mb-6 flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-medium text-emerald-800">
+                    <svg class="h-5 w-5 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    Logged in as {{ app.user.userIdentifier }}. <a href="{{ path('app_logout') }}" class="ml-auto font-bold underline">Logout</a>
+                </div>
+            {% endif %}
+
+            <form method="post" class="space-y-6">
+                <div>
+                    <label for="inputEmail" class="block text-sm font-bold text-slate-700">Email Address</label>
+                    <div class="mt-2 relative">
+                        <input type="email" value="{{ last_username }}" name="email" id="inputEmail" autocomplete="email" required autofocus
+                               class="block w-full rounded-xl border-slate-200 bg-slate-50/50 px-4 py-3 text-sm transition-all focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10"
+                               placeholder="name@company.com">
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center justify-between">
+                        <label for="inputPassword" class="block text-sm font-bold text-slate-700">Password</label>
+                        <a href="#" class="text-xs font-bold text-indigo-600 hover:text-indigo-500">Forgot password?</a>
+                    </div>
+                    <div class="mt-2 relative">
+                        <input type="password" name="password" id="inputPassword" autocomplete="current-password" required
+                               class="block w-full rounded-xl border-slate-200 bg-slate-50/50 px-4 py-3 text-sm transition-all focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10"
+                               placeholder="••••••••">
+                    </div>
+                </div>
+
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                <button class="flex w-full items-center justify-center rounded-xl bg-slate-900 px-6 py-4 text-sm font-bold text-white shadow-xl transition-all hover:bg-slate-800 active:scale-[0.98]" type="submit">
+                    Sign in to Account
+                </button>
+            </form>
+            
+            <p class="mt-8 text-center text-sm text-slate-500">
+                Don't have an account? 
+                    <a href="{{ path('app_register') }}" class="font-bold text-indigo-600 hover:text-indigo-500 transition-colors">Sign up</a>
+            </p>
+        </div>
+    </div>
+</div>
 {% endblock %}

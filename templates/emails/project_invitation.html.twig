@@ -1,0 +1,11 @@
+{% extends 'emails/base.html.twig' %}
+
+{% block content %}
+    <h1>Project Invitation</h1>
+    <p>Hello {{ user.email }},</p>
+    <p>You have been invited to collaborate on the project <strong>{{ project.name.value() }}</strong> by {{ project.owner.email }}.</p>
+    <p>Log in to your account to see the project board.</p>
+    <div style="margin-top: 20px;">
+        <a href="{{ url('app_project_tasks', {id: project.id}) }}" style="background-color: #4f46e5; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold;">View Project</a>
+    </div>
+{% endblock %}
