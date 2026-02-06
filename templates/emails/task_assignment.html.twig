@@ -1,0 +1,14 @@
+{% extends 'emails/base.html.twig' %}
+
+{% block content %}
+    <h1>New Task Assigned</h1>
+    <p>Hello {{ user.email }},</p>
+    <p>A new task has been assigned to you in the project <strong>{{ task.project.name.value() }}</strong>.</p>
+    <p><strong>Task Title:</strong> {{ task.title }}</p>
+    {% if task.description %}
+        <p><strong>Description:</strong> {{ task.description.value() }}</p>
+    {% endif %}
+    <div style="margin-top: 20px;">
+        <a href="{{ url('app_project_tasks', {id: task.project.id}) }}" style="background-color: #4f46e5; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold;">View Task</a>
+    </div>
+{% endblock %}
